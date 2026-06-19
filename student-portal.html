@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>تسجيل التخصص</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+:root{
+  --bg:#080c14;--surface:#101622;--card:#161d2e;--border:#1f2a42;
+  --blue:#5b8dee;--green:#2ecc8a;--amber:#f0a500;--purple:#a855f7;
+  --text:#dde3f5;--muted:#5a6a90;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:1.5rem;
+  background:radial-gradient(ellipse at 50% -10%,#0d1f45 0%,var(--bg) 65%);}
+
+.wrap{width:100%;max-width:460px;}
+
+.hero{text-align:center;margin-bottom:2rem;}
+.hero-icon{width:68px;height:68px;background:linear-gradient(135deg,var(--blue),var(--green));
+  border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-size:1.9rem;margin:0 auto 1rem;box-shadow:0 6px 24px #5b8dee30;}
+.hero h1{font-size:1.9rem;font-weight:900;
+  background:linear-gradient(100deg,var(--blue),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem;}
+.hero p{color:var(--muted);font-size:.9rem;}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.8rem;}
+
+.field{margin-bottom:1.3rem;}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);
+  margin-bottom:.5rem;letter-spacing:.03em;}
+.field input{width:100%;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:11px;padding:.75rem 1rem;color:var(--text);
+  font-family:'Tajawal',sans-serif;font-size:.98rem;outline:none;transition:border-color .2s;}
+.field input:focus{border-color:var(--blue);}
+
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.so{position:relative;}
+.so input[type=radio]{position:absolute;opacity:0;width:0;height:0;}
+.sl{display:flex;flex-direction:column;align-items:center;gap:.22rem;
+  padding:.9rem .5rem;border-radius:13px;border:1.5px solid var(--border);
+  background:var(--surface);cursor:pointer;transition:all .2s;text-align:center;}
+.sl:hover{border-color:var(--muted);}
+.so input:checked+.sl{border-color:var(--blue);background:#0f1f44;}
+.sl .em{font-size:1.4rem;}.sl .nm{font-size:.83rem;font-weight:700;}
+.sl .sb{font-size:.7rem;color:var(--muted);}
+.full{grid-column:1/-1;}
+.full .sl{flex-direction:row;gap:.7rem;padding:.78rem 1rem;}
+
+.btn{width:100%;padding:.88rem;
+  background:linear-gradient(90deg,var(--blue),#3a6de0);
+  color:#fff;border:none;border-radius:13px;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;margin-top:1.3rem;
+  transition:opacity .2s,transform .1s;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.btn:hover{opacity:.88;}.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+
+.toast{display:none;margin-top:.9rem;padding:.7rem 1rem;border-radius:11px;
+  background:#0e2e1f;border:1px solid var(--green);color:var(--green);
+  font-weight:700;text-align:center;font-size:.9rem;}
+
+.recent{margin-top:1.3rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:1rem 1.1rem;}
+.recent h4{font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:.75rem;}
+.ri{display:flex;align-items:center;justify-content:space-between;
+  padding:.45rem 0;border-bottom:1px solid #ffffff07;font-size:.86rem;}
+.ri:last-child{border:none;}
+.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .6rem;
+  border-radius:20px;font-size:.72rem;font-weight:700;}
+.bss{background:#0e2a1a;color:var(--green);}
+.bsm{background:#2a1d08;color:var(--amber);}
+.blt{background:#1e0e35;color:var(--purple);}
+.empty{color:var(--muted);font-size:.83rem;text-align:center;padding:.4rem;}
+
+.spinner{width:18px;height:18px;border:2px solid #ffffff40;
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-icon">🎓</div>
+    <h1>تسجيل التخصص</h1>
+    <p>سجّل اسمك وتخصصك الدراسي</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>اسم الطالب</label>
+      <input type="text" id="sname" placeholder="اكتب اسمك الكامل…" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>التخصص</label>
+      <div class="spec-grid">
+        <div class="so"><input type="radio" name="spec" value="sci-s" id="ss"/>
+          <label class="sl" for="ss"><span class="em">🔬</span><span class="nm">علمي علوم</span><span class="sb">أحياء·كيمياء·فيزياء</span></label></div>
+        <div class="so"><input type="radio" name="spec" value="sci-m" id="sm"/>
+          <label class="sl" for="sm"><span class="em">📐</span><span class="nm">علمي رياضة</span><span class="sb">رياضيات·فيزياء</span></label></div>
+        <div class="so full"><input type="radio" name="spec" value="lit" id="sl2"/>
+          <label class="sl" for="sl2"><span class="em">📚</span><span class="nm">أدبي</span><span class="sb">أدب·تاريخ·جغرافيا</span></label></div>
+      </div>
+    </div>
+    <button class="btn" id="reg-btn" onclick="register()">
+      <div class="spinner" id="spin"></div>
+      <span id="btn-txt">✅ تسجيل التخصص</span>
+    </button>
+    <div class="toast" id="toast"></div>
+    <div class="recent"><h4>آخر التسجيلات</h4><div id="recent-list"><div class="empty">لا توجد تسجيلات بعد</div></div></div>
+  </div>
+</div>
+
+<script>
+// ضع هنا الـ URL الخاص بك من JSONBin أو اتركه فارغاً للتخزين المحلي
+const API_URL = '';  
+const BIN_KEY = '';  
+
+const labels={'sci-s':'علمي علوم','sci-m':'علمي رياضة','lit':'أدبي'};
+const emojis={'sci-s':'🔬','sci-m':'📐','lit':'📚'};
+const bclass={'sci-s':'bss','sci-m':'bsm','lit':'blt'};
+
+function getLocal(){try{return JSON.parse(localStorage.getItem('students_v1'))||[];}catch{return[];}}
+function saveLocal(a){localStorage.setItem('students_v1',JSON.stringify(a));}
+
+async function register(){
+  const name=document.getElementById('sname').value.trim();
+  const spec=document.querySelector('input[name="spec"]:checked');
+  if(!name){alert('من فضلك أدخل اسمك');return;}
+  if(!spec){alert('من فضلك اختر التخصص');return;}
+
+  setLoading(true);
+  const entry={id:Date.now(),name,spec:spec.value,date:new Date().toLocaleDateString('ar-SA')};
+
+  const all=getLocal();
+  all.push(entry);
+  saveLocal(all);
+
+  setLoading(false);
+  document.getElementById('sname').value='';
+  spec.checked=false;
+  showToast('✔ تم تسجيلك بنجاح!');
+  renderRecent();
+}
+
+function setLoading(on){
+  document.getElementById('spin').style.display=on?'block':'none';
+  document.getElementById('btn-txt').textContent=on?'جارٍ الحفظ…':'✅ تسجيل التخصص';
+  document.getElementById('reg-btn').disabled=on;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>t.style.display='none',3000);
+}
+
+function renderRecent(){
+  const all=getLocal().slice(-5).reverse();
+  const el=document.getElementById('recent-list');
+  if(!all.length){el.innerHTML='<div class="empty">لا توجد تسجيلات بعد</div>';return;}
+  el.innerHTML=all.map(s=>`<div class="ri"><span>${s.name}</span>
+    <span class="badge ${bclass[s.spec]}">${emojis[s.spec]} ${labels[s.spec]}</span></div>`).join('');
+}
+
+renderRecent();
+</script>
+</body>
+</html>
